@@ -212,6 +212,12 @@ struct GuideControlView: View {
         .onChange(of: language.gameSelection) { _ in guide.load() }
     }
 
+    private func selectChampion(_ champion: ChampionOption) {
+        guard recognition.detectedChampion == nil else { return }
+        guide.championKey = champion.id
+        guide.load()
+    }
+
     private var guidePage: some View {
         VStack(spacing: 0) {
             modeTabs
@@ -219,13 +225,18 @@ struct GuideControlView: View {
             HStack(alignment: .top, spacing: 0) {
             VStack(alignment: .leading, spacing: 12) {
                 Text(L10n.text("英雄")).font(.headline)
-                TextField(L10n.text("搜索英雄："), text: $guide.championSearch).textFieldStyle(.roundedBorder)
+                TextField(L10n.text("搜索英雄："), text: $guide.championSearch)
+                    .textFieldStyle(.roundedBorder)
+                    .onSubmit {
+                        guard !AugmentRecognition.normalized(guide.championSearch).isEmpty,
+                              let first = guide.matchingChampions.first else { return }
+                        selectChampion(first)
+                    }
                 ScrollView {
                     LazyVStack(spacing: 3) {
                         ForEach(guide.matchingChampions) { champion in
                             Button {
-                                guide.championKey = champion.id
-                                guide.load()
+                                selectChampion(champion)
                             } label: {
                                 HStack {
                                     VStack(alignment: .leading, spacing: 2) {

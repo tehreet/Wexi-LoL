@@ -1,3 +1,7 @@
+> **tehreet fork** · Champion search accepts shortcuts like `MF`, `J4`, `TF`, and `ASol`. Press Return to load the first result when automatic detection is inactive. Spaces and punctuation are optional.
+>
+> Build this fork with `bash script/build_and_run.sh --build-only` and open `dist/Wexi LoL.app`. The website and DMG links below point to the original project.
+
 <p align="center">
   <img src="Assets/Wexi-AppIcon.png" alt="Wexi LoL logo" width="128" height="128">
 </p>

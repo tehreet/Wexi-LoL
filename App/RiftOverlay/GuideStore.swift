@@ -70,7 +70,7 @@ private struct GuideCacheEntry {
     }
     var championName: String { champions.first { $0.id == championKey }.map { displayName(for: $0) } ?? championKey }
     var matchingChampions: [ChampionOption] {
-        champions.filter { championSearch.isEmpty || $0.name.localizedCaseInsensitiveContains(championSearch) || $0.id.localizedCaseInsensitiveContains(championSearch) }
+        ChampionSearch.results(for: championSearch, in: champions)
     }
     var matchingAugments: [AugmentRating] { augments.filter { $0.matches(augmentSearch) } }
     var statusCount: Int { augments.isEmpty ? itemBuilds.count : augments.count }
